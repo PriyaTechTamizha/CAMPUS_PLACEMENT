@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h2>Job Applications</h2>
+    {% if applications %}
+        <ul class="item-list">
+            {% for app in applications %}
+                <li>
+                    <h3>{{ app.student_name }}</h3>
+                    <p><strong>Email:</strong> {{ app.email }}</p>
+                    <p><strong>Course:</strong> {{ app.course }}</p>
+                    <p><strong>Year:</strong> {{ app.year }}</p>
+                    <p><strong>Status:</strong> {{ app.status }}</p>
+                    <p><strong>Applied At:</strong> {{ app.applied_at }}</p>
+                    {% if app.resume_path %}
+                        <p><a href="{{ url_for('static', filename='resumes/' ~ app.resume_path) }}" target="_blank">Download Resume</a></p>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No applications yet for this job.</p>
+    {% endif %}
+</section>
+{% endblock %}

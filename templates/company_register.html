@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-panel">
+    <h2>Company Registration</h2>
+    <form method="post">
+        <label>Company Name</label>
+        <input type="text" name="name" required />
+
+        <label>Email</label>
+        <input type="email" name="email" required />
+
+        <label>Password</label>
+        <input type="password" name="password" required />
+
+        <label>Website</label>
+        <input type="url" name="website" />
+
+        <label>Description</label>
+        <textarea name="description"></textarea>
+
+        <button type="submit">Register</button>
+    </form>
+</section>
+{% endblock %}

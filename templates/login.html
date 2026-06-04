@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-panel">
+    <h2>Login</h2>
+    <form method="post">
+        <label>Email</label>
+        <input type="email" name="email" required />
+
+        <label>Password</label>
+        <input type="password" name="password" required />
+
+        <label>Login as</label>
+        <select name="role">
+            <option value="student">Student</option>
+            <option value="company">Company</option>
+        </select>
+
+        <button type="submit">Login</button>
+    </form>
+</section>
+{% endblock %}

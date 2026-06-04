@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-grid">
+    <section class="panel">
+        <h2>Available Jobs</h2>
+        {% if jobs %}
+            <ul class="item-list">
+                {% for job in jobs %}
+                    <li>
+                        <h3>{{ job.title }}</h3>
+                        <p>{{ job.description }}</p>
+                        <p><strong>Company:</strong> {{ job.company_name }}</p>
+                        <p><strong>Location:</strong> {{ job.location or 'Remote' }}</p>
+                        <p><strong>Deadline:</strong> {{ job.deadline }}</p>
+                        <a class="button small" href="{{ url_for('apply_job', job_id=job.id) }}">Apply</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No jobs available at the moment.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>Your Applications</h2>
+        {% if applications %}
+            <ul class="item-list">
+                {% for application in applications %}
+                    <li>
+                        <strong>{{ application.title }}</strong> at {{ application.company_name }}
+                        <p>Status: {{ application.status }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>You have not applied for any jobs yet.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h2>Your Posted Jobs</h2>
+    {% if jobs %}
+        <ul class="item-list">
+            {% for job in jobs %}
+                <li>
+                    <h3>{{ job.title }}</h3>
+                    <p>{{ job.description }}</p>
+                    <p><strong>Location:</strong> {{ job.location or 'Remote' }}</p>
+                    <p><strong>Deadline:</strong> {{ job.deadline }}</p>
+                    <a class="button small" href="{{ url_for('view_applications', job_id=job.id) }}">View Applications</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No jobs posted yet. Go to Post Job to add a vacancy.</p>
+    {% endif %}
+</section>
+{% endblock %}

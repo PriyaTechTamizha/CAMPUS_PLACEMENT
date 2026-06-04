@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h2>Student Profile</h2>
+    <div class="profile-card">
+        <p><strong>Name:</strong> {{ student.name }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Course:</strong> {{ student.course }}</p>
+        <p><strong>Year:</strong> {{ student.year }}</p>
+        {% if student.resume_path %}
+            <p><a href="{{ url_for('static', filename='resumes/' ~ student.resume_path) }}" target="_blank">Download Resume</a></p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

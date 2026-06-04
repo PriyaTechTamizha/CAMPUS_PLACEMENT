@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-panel">
+    <h2>Post a Job</h2>
+    <form method="post">
+        <label>Title</label>
+        <input type="text" name="title" required />
+
+        <label>Description</label>
+        <textarea name="description" required></textarea>
+
+        <label>Location</label>
+        <input type="text" name="location" />
+
+        <label>Salary</label>
+        <input type="text" name="salary" />
+
+        <label>Application Deadline</label>
+        <input type="date" name="deadline" required />
+
+        <button type="submit">Post Job</button>
+    </form>
+</section>
+{% endblock %}

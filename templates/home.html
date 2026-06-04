@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h1>Campus Placement Management System</h1>
+    <p>Manage student profiles, company placements, and application tracking from one platform.</p>
+    <div class="actions">
+        <a class="button" href="{{ url_for('student_register') }}">Student Registration</a>
+        <a class="button" href="{{ url_for('company_register') }}">Company Registration</a>
+    </div>
+</div>
+{% endblock %}
